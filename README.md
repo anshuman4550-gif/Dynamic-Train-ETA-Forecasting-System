@@ -1,5 +1,5 @@
 # SIH26028 — Dynamic Forecast of Expected Time of Arrival (ETA) for Coaching Trains
-
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-success?style=for-the-badge&logo=vercel)](https://sih-2026-project-rust.vercel.app/passenger)
 **Smart India Hackathon 2026**
 
 A production-style prototype that dynamically predicts station-wise ETA for Indian Railways coaching trains using historical running data, timetable information, current train state, and operational factors.
