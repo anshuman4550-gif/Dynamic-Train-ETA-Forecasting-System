@@ -1,0 +1,3 @@
+# Production dependencies for Render (repo root).
+# Full list lives in backend/requirements-prod.txt
+-r backend/requirements-prod.txt

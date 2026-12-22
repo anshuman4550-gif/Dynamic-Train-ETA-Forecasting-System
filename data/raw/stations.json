@@ -1,0 +1,142 @@
+[
+  {
+    "station_code": "PNBE",
+    "station_name": "Patna Jn",
+    "latitude": 25.5941,
+    "longitude": 85.1376,
+    "railway_zone": "ECR"
+  },
+  {
+    "station_code": "ARA",
+    "station_name": "Ara Jn",
+    "latitude": 25.5562,
+    "longitude": 84.6633,
+    "railway_zone": "ECR"
+  },
+  {
+    "station_code": "BXR",
+    "station_name": "Buxar",
+    "latitude": 25.562,
+    "longitude": 83.9805,
+    "railway_zone": "ECR"
+  },
+  {
+    "station_code": "DDU",
+    "station_name": "Pt. Deen Dayal Upadhyaya Jn",
+    "latitude": 25.2811,
+    "longitude": 83.1197,
+    "railway_zone": "ECR"
+  },
+  {
+    "station_code": "PRYJ",
+    "station_name": "Prayagraj Jn",
+    "latitude": 25.4358,
+    "longitude": 81.8463,
+    "railway_zone": "NCR"
+  },
+  {
+    "station_code": "CNB",
+    "station_name": "Kanpur Central",
+    "latitude": 26.4499,
+    "longitude": 80.3319,
+    "railway_zone": "NCR"
+  },
+  {
+    "station_code": "NDLS",
+    "station_name": "New Delhi",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "railway_zone": "NR"
+  },
+  {
+    "station_code": "GAYA",
+    "station_name": "Gaya Jn",
+    "latitude": 24.7969,
+    "longitude": 84.9994,
+    "railway_zone": "ECR"
+  },
+  {
+    "station_code": "KOTA",
+    "station_name": "Kota Jn",
+    "latitude": 25.2138,
+    "longitude": 75.8648,
+    "railway_zone": "WCR"
+  },
+  {
+    "station_code": "BPL",
+    "station_name": "Bhopal Jn",
+    "latitude": 23.2599,
+    "longitude": 77.4126,
+    "railway_zone": "WCR"
+  },
+  {
+    "station_code": "NGP",
+    "station_name": "Nagpur",
+    "latitude": 21.1458,
+    "longitude": 79.0882,
+    "railway_zone": "CR"
+  },
+  {
+    "station_code": "JBP",
+    "station_name": "Jabalpur",
+    "latitude": 23.1815,
+    "longitude": 79.9864,
+    "railway_zone": "WCR"
+  },
+  {
+    "station_code": "LKO",
+    "station_name": "Lucknow",
+    "latitude": 26.8467,
+    "longitude": 80.9462,
+    "railway_zone": "NR"
+  },
+  {
+    "station_code": "MGS",
+    "station_name": "Varanasi Jn",
+    "latitude": 25.3176,
+    "longitude": 82.9739,
+    "railway_zone": "NR"
+  },
+  {
+    "station_code": "RNC",
+    "station_name": "Ranchi",
+    "latitude": 23.3441,
+    "longitude": 85.3096,
+    "railway_zone": "SER"
+  },
+  {
+    "station_code": "HWH",
+    "station_name": "Howrah Jn",
+    "latitude": 22.5958,
+    "longitude": 88.2636,
+    "railway_zone": "ER"
+  },
+  {
+    "station_code": "BBS",
+    "station_name": "Bhubaneswar",
+    "latitude": 20.2961,
+    "longitude": 85.8245,
+    "railway_zone": "ECoR"
+  },
+  {
+    "station_code": "VSKP",
+    "station_name": "Visakhapatnam",
+    "latitude": 17.6868,
+    "longitude": 83.2185,
+    "railway_zone": "ECoR"
+  },
+  {
+    "station_code": "MAS",
+    "station_name": "Chennai Central",
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "railway_zone": "SR"
+  },
+  {
+    "station_code": "SC",
+    "station_name": "Secunderabad",
+    "latitude": 17.4399,
+    "longitude": 78.4983,
+    "railway_zone": "SCR"
+  }
+]

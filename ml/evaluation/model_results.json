@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-09-01T09:42:39.650016+00:00",
+  "disclaimer": "SYNTHETIC data \u2014 NOT official Indian Railways operational data.",
+  "test_train_numbers": [
+    12701,
+    12801
+  ],
+  "test_rows": 6056,
+  "comparison": {
+    "schedule_only": {
+      "delay_mae_minutes": 19.5768,
+      "delay_rmse_minutes": 21.5867,
+      "eta_mae_minutes": 23.6347,
+      "eta_rmse_minutes": 25.3948,
+      "delay_r2": null
+    },
+    "current_delay": {
+      "delay_mae_minutes": 12.2475,
+      "delay_rmse_minutes": 14.7644,
+      "eta_mae_minutes": 15.8985,
+      "eta_rmse_minutes": 18.2483,
+      "delay_r2": null
+    },
+    "delay_historical_recovery": {
+      "delay_mae_minutes": 12.2475,
+      "delay_rmse_minutes": 14.7644,
+      "eta_mae_minutes": 15.8985,
+      "eta_rmse_minutes": 18.2483,
+      "delay_r2": null
+    },
+    "xgboost": {
+      "delay_mae_minutes": 2.8421,
+      "delay_rmse_minutes": 3.5754,
+      "delay_r2": 0.8455,
+      "eta_mae_minutes": 4.7176,
+      "eta_rmse_minutes": 5.717
+    }
+  },
+  "xgboost_beats_current_delay_baseline": true,
+  "analysis": "XGBoost delay MAE: 2.8421 min (R\u00b2=0.8455). XGBoost beats current-delay baseline by 9.4054 min MAE. Schedule-only baseline MAE: 19.5768 min."
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "train_number": 12301,
+    "train_name": "Ganga Express",
+    "train_type": "Express",
+    "source": "BPL",
+    "destination": "CNB"
+  },
+  {
+    "train_number": 12302,
+    "train_name": "Magadh Express",
+    "train_type": "Superfast",
+    "source": "MAS",
+    "destination": "LKO"
+  },
+  {
+    "train_number": 12303,
+    "train_name": "Kosi Superfast",
+    "train_type": "Superfast",
+    "source": "DDU",
+    "destination": "NGP"
+  },
+  {
+    "train_number": 12304,
+    "train_name": "Sampoorna Kranti",
+    "train_type": "Superfast",
+    "source": "DDU",
+    "destination": "GAYA"
+  },
+  {
+    "train_number": 12305,
+    "train_name": "Vikramshila Express",
+    "train_type": "Intercity",
+    "source": "PNBE",
+    "destination": "KOTA"
+  },
+  {
+    "train_number": 12501,
+    "train_name": "Rajdhani Express",
+    "train_type": "Express",
+    "source": "MAS",
+    "destination": "MGS"
+  },
+  {
+    "train_number": 12502,
+    "train_name": "Shatabdi Express",
+    "train_type": "Intercity",
+    "source": "SC",
+    "destination": "KOTA"
+  },
+  {
+    "train_number": 12601,
+    "train_name": "Poorva Express",
+    "train_type": "Mail",
+    "source": "GAYA",
+    "destination": "RNC"
+  },
+  {
+    "train_number": 12701,
+    "train_name": "Amarkantak Express",
+    "train_type": "Passenger",
+    "source": "VSKP",
+    "destination": "MGS"
+  },
+  {
+    "train_number": 12801,
+    "train_name": "Intercity Express",
+    "train_type": "Intercity",
+    "source": "VSKP",
+    "destination": "BBS"
+  }
+]

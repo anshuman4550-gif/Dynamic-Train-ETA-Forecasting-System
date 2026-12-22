@@ -1,0 +1,1038 @@
+{
+  "inspected_at": "2026-09-01T09:36:14.177750+00:00",
+  "raw_data_dir": "/workspace/data/raw",
+  "file_count": 6,
+  "files": [
+    {
+      "filename": "ir_data_dictionary.csv",
+      "filepath": "/workspace/data/raw/ir_data_dictionary.csv",
+      "file_size_bytes": 1271,
+      "file_size_human": "1.0 KB",
+      "row_count": 19,
+      "column_count": 5,
+      "columns": [
+        "column",
+        "description",
+        "data_type",
+        "category",
+        "useful_for_eta"
+      ],
+      "column_stats": [
+        {
+          "name": "column",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 19,
+          "sample_values": [
+            "journey_id",
+            "train_number",
+            "train_type"
+          ]
+        },
+        {
+          "name": "description",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 19,
+          "sample_values": [
+            "Unique journey record identifier",
+            "Train number",
+            "Train category"
+          ]
+        },
+        {
+          "name": "data_type",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "sample_values": [
+            "string",
+            "integer",
+            "string"
+          ]
+        },
+        {
+          "name": "category",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 8,
+          "sample_values": [
+            "Historical",
+            "Train",
+            "Train"
+          ]
+        },
+        {
+          "name": "useful_for_eta",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "sample_values": [
+            "Yes",
+            "Yes",
+            "Yes"
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": null,
+      "unique_stations": null,
+      "train_id_column_used": null,
+      "station_id_column_used": null,
+      "datetime_fields": [
+        "data_type",
+        "useful_for_eta"
+      ],
+      "delay_fields": [],
+      "schedule_fields": [],
+      "train_id_candidates": [],
+      "station_id_candidates": [],
+      "read_error": null
+    },
+    {
+      "filename": "ir_test.csv",
+      "filepath": "/workspace/data/raw/ir_test.csv",
+      "file_size_bytes": 169664,
+      "file_size_human": "165.0 KB",
+      "row_count": 2000,
+      "column_count": 17,
+      "columns": [
+        "journey_id",
+        "train_number",
+        "train_type",
+        "railway_zone",
+        "journey_month",
+        "day_of_week",
+        "departure_hour",
+        "route_distance_km",
+        "scheduled_journey_minutes",
+        "historical_average_delay_minutes",
+        "preceding_train_delay_minutes",
+        "average_speed_kmph",
+        "station_dwell_minutes",
+        "congestion_level",
+        "weather_condition",
+        "speed_restriction",
+        "unscheduled_stop"
+      ],
+      "column_stats": [
+        {
+          "name": "journey_id",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2000,
+          "sample_values": [
+            "J0010651",
+            "J0002042",
+            "J0008669"
+          ]
+        },
+        {
+          "name": "train_number",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 15,
+          "sample_values": [
+            12303,
+            12601,
+            13001
+          ]
+        },
+        {
+          "name": "train_type",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Mail",
+            "Mail",
+            "Passenger"
+          ]
+        },
+        {
+          "name": "railway_zone",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 16,
+          "sample_values": [
+            "NWR",
+            "SCR",
+            "CR"
+          ]
+        },
+        {
+          "name": "journey_month",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 12,
+          "sample_values": [
+            11,
+            10,
+            9
+          ]
+        },
+        {
+          "name": "day_of_week",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 7,
+          "sample_values": [
+            "Tuesday",
+            "Friday",
+            "Monday"
+          ]
+        },
+        {
+          "name": "departure_hour",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 24,
+          "sample_values": [
+            20,
+            18,
+            15
+          ]
+        },
+        {
+          "name": "route_distance_km",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 1189,
+          "sample_values": [
+            1659,
+            1198,
+            1356
+          ]
+        },
+        {
+          "name": "scheduled_journey_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 1875,
+          "sample_values": [
+            1323.8,
+            919.9,
+            1291.5
+          ]
+        },
+        {
+          "name": "historical_average_delay_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 247,
+          "sample_values": [
+            7.9,
+            10.9,
+            7.8
+          ]
+        },
+        {
+          "name": "preceding_train_delay_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 216,
+          "sample_values": [
+            0.7,
+            14.2,
+            5.6
+          ]
+        },
+        {
+          "name": "average_speed_kmph",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 545,
+          "sample_values": [
+            76.7,
+            83.2,
+            68.4
+          ]
+        },
+        {
+          "name": "station_dwell_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 92,
+          "sample_values": [
+            2.0,
+            6.3,
+            4.4
+          ]
+        },
+        {
+          "name": "congestion_level",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "sample_values": [
+            "Medium",
+            "Medium",
+            "High"
+          ]
+        },
+        {
+          "name": "weather_condition",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Fog",
+            "Rain",
+            "Rain"
+          ]
+        },
+        {
+          "name": "speed_restriction",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "sample_values": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "unscheduled_stop",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "sample_values": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": 15,
+      "unique_stations": 92,
+      "train_id_column_used": "train_number",
+      "station_id_column_used": "station_dwell_minutes",
+      "datetime_fields": [
+        "departure_hour",
+        "route_distance_km",
+        "station_dwell_minutes"
+      ],
+      "delay_fields": [
+        "historical_average_delay_minutes",
+        "preceding_train_delay_minutes"
+      ],
+      "schedule_fields": [
+        "route_distance_km",
+        "scheduled_journey_minutes",
+        "station_dwell_minutes",
+        "unscheduled_stop"
+      ],
+      "train_id_candidates": [
+        "train_number"
+      ],
+      "station_id_candidates": [
+        "station_dwell_minutes"
+      ],
+      "read_error": null
+    },
+    {
+      "filename": "ir_train.csv",
+      "filepath": "/workspace/data/raw/ir_train.csv",
+      "file_size_bytes": 1830436,
+      "file_size_human": "1.0 MB",
+      "row_count": 20000,
+      "column_count": 19,
+      "columns": [
+        "journey_id",
+        "train_number",
+        "train_type",
+        "railway_zone",
+        "journey_month",
+        "day_of_week",
+        "departure_hour",
+        "route_distance_km",
+        "scheduled_journey_minutes",
+        "historical_average_delay_minutes",
+        "preceding_train_delay_minutes",
+        "average_speed_kmph",
+        "station_dwell_minutes",
+        "congestion_level",
+        "weather_condition",
+        "speed_restriction",
+        "unscheduled_stop",
+        "future_delay_minutes",
+        "delay_over_15_minutes"
+      ],
+      "column_stats": [
+        {
+          "name": "journey_id",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20000,
+          "sample_values": [
+            "J0000001",
+            "J0000002",
+            "J0000003"
+          ]
+        },
+        {
+          "name": "train_number",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 15,
+          "sample_values": [
+            12901,
+            12301,
+            12601
+          ]
+        },
+        {
+          "name": "train_type",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Express",
+            "Express",
+            "Express"
+          ]
+        },
+        {
+          "name": "railway_zone",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 16,
+          "sample_values": [
+            "ER",
+            "ECR",
+            "CR"
+          ]
+        },
+        {
+          "name": "journey_month",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 12,
+          "sample_values": [
+            12,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "day_of_week",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 7,
+          "sample_values": [
+            "Wednesday",
+            "Tuesday",
+            "Saturday"
+          ]
+        },
+        {
+          "name": "departure_hour",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 24,
+          "sample_values": [
+            7,
+            16,
+            13
+          ]
+        },
+        {
+          "name": "route_distance_km",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 1760,
+          "sample_values": [
+            497,
+            1272,
+            736
+          ]
+        },
+        {
+          "name": "scheduled_journey_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 11853,
+          "sample_values": [
+            429.9,
+            951.7,
+            976.3
+          ]
+        },
+        {
+          "name": "historical_average_delay_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 369,
+          "sample_values": [
+            6.0,
+            4.5,
+            4.2
+          ]
+        },
+        {
+          "name": "preceding_train_delay_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 306,
+          "sample_values": [
+            1.7,
+            7.8,
+            3.5
+          ]
+        },
+        {
+          "name": "average_speed_kmph",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 764,
+          "sample_values": [
+            78.5,
+            82.0,
+            49.6
+          ]
+        },
+        {
+          "name": "station_dwell_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 107,
+          "sample_values": [
+            5.1,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "name": "congestion_level",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 3,
+          "sample_values": [
+            "High",
+            "High",
+            "Low"
+          ]
+        },
+        {
+          "name": "weather_condition",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Clear",
+            "Cloudy",
+            "Cloudy"
+          ]
+        },
+        {
+          "name": "speed_restriction",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "sample_values": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "unscheduled_stop",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "sample_values": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "future_delay_minutes",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 498,
+          "sample_values": [
+            31.6,
+            16.1,
+            10.0
+          ]
+        },
+        {
+          "name": "delay_over_15_minutes",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 2,
+          "sample_values": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": 15,
+      "unique_stations": 107,
+      "train_id_column_used": "train_number",
+      "station_id_column_used": "station_dwell_minutes",
+      "datetime_fields": [
+        "departure_hour",
+        "route_distance_km",
+        "station_dwell_minutes"
+      ],
+      "delay_fields": [
+        "historical_average_delay_minutes",
+        "preceding_train_delay_minutes",
+        "future_delay_minutes",
+        "delay_over_15_minutes"
+      ],
+      "schedule_fields": [
+        "route_distance_km",
+        "scheduled_journey_minutes",
+        "station_dwell_minutes",
+        "unscheduled_stop"
+      ],
+      "train_id_candidates": [
+        "train_number"
+      ],
+      "station_id_candidates": [
+        "station_dwell_minutes"
+      ],
+      "read_error": null
+    },
+    {
+      "filename": "schedules.json",
+      "filepath": "/workspace/data/raw/schedules.json",
+      "file_size_bytes": 27210,
+      "file_size_human": "26.0 KB",
+      "row_count": 80,
+      "column_count": 12,
+      "columns": [
+        "train_number",
+        "train_name",
+        "station_code",
+        "station_name",
+        "station_sequence",
+        "arrival",
+        "departure",
+        "day",
+        "distance_from_source_km",
+        "latitude",
+        "longitude",
+        "railway_zone"
+      ],
+      "column_stats": [
+        {
+          "name": "train_number",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            12301,
+            12301,
+            12301
+          ]
+        },
+        {
+          "name": "train_name",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "Ganga Express",
+            "Ganga Express",
+            "Ganga Express"
+          ]
+        },
+        {
+          "name": "station_code",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "PNBE",
+            "ARA",
+            "BXR"
+          ]
+        },
+        {
+          "name": "station_name",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "Patna Jn",
+            "Ara Jn",
+            "Buxar"
+          ]
+        },
+        {
+          "name": "station_sequence",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 8,
+          "sample_values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "arrival",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 77,
+          "sample_values": [
+            "05:00",
+            "06:38",
+            "08:12"
+          ]
+        },
+        {
+          "name": "departure",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 77,
+          "sample_values": [
+            "05:00",
+            "06:40",
+            "08:14"
+          ]
+        },
+        {
+          "name": "day",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 1,
+          "sample_values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "distance_from_source_km",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 71,
+          "sample_values": [
+            0.0,
+            137.8,
+            289.4
+          ]
+        },
+        {
+          "name": "latitude",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            25.5941,
+            25.5562,
+            25.562
+          ]
+        },
+        {
+          "name": "longitude",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            85.1376,
+            84.6633,
+            83.9805
+          ]
+        },
+        {
+          "name": "railway_zone",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "ECR",
+            "ECR",
+            "ECR"
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": 10,
+      "unique_stations": 20,
+      "train_id_column_used": "train_number",
+      "station_id_column_used": "station_code",
+      "datetime_fields": [
+        "station_code",
+        "station_name",
+        "station_sequence",
+        "arrival",
+        "departure",
+        "distance_from_source_km"
+      ],
+      "delay_fields": [],
+      "schedule_fields": [
+        "station_code",
+        "station_name",
+        "station_sequence",
+        "distance_from_source_km"
+      ],
+      "train_id_candidates": [
+        "train_number"
+      ],
+      "station_id_candidates": [
+        "station_code",
+        "station_name",
+        "station_sequence"
+      ],
+      "read_error": null
+    },
+    {
+      "filename": "stations.json",
+      "filepath": "/workspace/data/raw/stations.json",
+      "file_size_bytes": 2943,
+      "file_size_human": "2.0 KB",
+      "row_count": 20,
+      "column_count": 5,
+      "columns": [
+        "station_code",
+        "station_name",
+        "latitude",
+        "longitude",
+        "railway_zone"
+      ],
+      "column_stats": [
+        {
+          "name": "station_code",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "PNBE",
+            "ARA",
+            "BXR"
+          ]
+        },
+        {
+          "name": "station_name",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            "Patna Jn",
+            "Ara Jn",
+            "Buxar"
+          ]
+        },
+        {
+          "name": "latitude",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            25.5941,
+            25.5562,
+            25.562
+          ]
+        },
+        {
+          "name": "longitude",
+          "dtype": "float64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 20,
+          "sample_values": [
+            85.1376,
+            84.6633,
+            83.9805
+          ]
+        },
+        {
+          "name": "railway_zone",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "ECR",
+            "ECR",
+            "ECR"
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": null,
+      "unique_stations": 20,
+      "train_id_column_used": null,
+      "station_id_column_used": "station_code",
+      "datetime_fields": [
+        "station_code",
+        "station_name"
+      ],
+      "delay_fields": [],
+      "schedule_fields": [
+        "station_code",
+        "station_name"
+      ],
+      "train_id_candidates": [],
+      "station_id_candidates": [
+        "station_code",
+        "station_name"
+      ],
+      "read_error": null
+    },
+    {
+      "filename": "trains.json",
+      "filepath": "/workspace/data/raw/trains.json",
+      "file_size_bytes": 1506,
+      "file_size_human": "1.0 KB",
+      "row_count": 10,
+      "column_count": 5,
+      "columns": [
+        "train_number",
+        "train_name",
+        "train_type",
+        "source",
+        "destination"
+      ],
+      "column_stats": [
+        {
+          "name": "train_number",
+          "dtype": "int64",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            12301,
+            12302,
+            12303
+          ]
+        },
+        {
+          "name": "train_name",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 10,
+          "sample_values": [
+            "Ganga Express",
+            "Magadh Express",
+            "Kosi Superfast"
+          ]
+        },
+        {
+          "name": "train_type",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 5,
+          "sample_values": [
+            "Express",
+            "Superfast",
+            "Superfast"
+          ]
+        },
+        {
+          "name": "source",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 7,
+          "sample_values": [
+            "BPL",
+            "MAS",
+            "DDU"
+          ]
+        },
+        {
+          "name": "destination",
+          "dtype": "object",
+          "missing_count": 0,
+          "missing_pct": 0.0,
+          "unique_count": 8,
+          "sample_values": [
+            "CNB",
+            "LKO",
+            "NGP"
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "duplicate_pct": 0.0,
+      "unique_train_identifiers": 10,
+      "unique_stations": null,
+      "train_id_column_used": "train_number",
+      "station_id_column_used": null,
+      "datetime_fields": [],
+      "delay_fields": [],
+      "schedule_fields": [],
+      "train_id_candidates": [
+        "train_number"
+      ],
+      "station_id_candidates": [],
+      "read_error": null
+    }
+  ],
+  "status": "ok",
+  "message": "Inspected 6 file(s)."
+}

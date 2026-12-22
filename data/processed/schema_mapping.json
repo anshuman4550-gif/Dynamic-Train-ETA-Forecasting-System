@@ -1,0 +1,162 @@
+{
+  "status": "mapped",
+  "source_files": [
+    "ir_data_dictionary.csv",
+    "ir_test.csv",
+    "ir_train.csv",
+    "schedules.json",
+    "stations.json",
+    "trains.json"
+  ],
+  "column_mappings": [
+    {
+      "original_column": "train_number",
+      "internal_column": "train_id",
+      "source_file": "ir_test.csv",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "train_name",
+      "internal_column": "train_name",
+      "source_file": "schedules.json",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "station_code",
+      "internal_column": "station_id",
+      "source_file": "schedules.json",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "station_dwell_minutes",
+      "internal_column": "station_name",
+      "source_file": "ir_test.csv",
+      "mapping_method": "keyword_match",
+      "notes": ""
+    },
+    {
+      "original_column": "station_sequence",
+      "internal_column": "station_sequence",
+      "source_file": "schedules.json",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "route_distance_km",
+      "internal_column": "scheduled_arrival",
+      "source_file": "ir_test.csv",
+      "mapping_method": "keyword_match",
+      "notes": ""
+    },
+    {
+      "original_column": null,
+      "internal_column": "scheduled_departure",
+      "source_file": "ir_data_dictionary.csv",
+      "mapping_method": "unmapped",
+      "notes": "No matching raw column detected."
+    },
+    {
+      "original_column": "data_type",
+      "internal_column": "actual_arrival",
+      "source_file": "ir_data_dictionary.csv",
+      "mapping_method": "keyword_match",
+      "notes": ""
+    },
+    {
+      "original_column": null,
+      "internal_column": "actual_departure",
+      "source_file": "ir_data_dictionary.csv",
+      "mapping_method": "unmapped",
+      "notes": "No matching raw column detected."
+    },
+    {
+      "original_column": "latitude",
+      "internal_column": "latitude",
+      "source_file": "schedules.json",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "longitude",
+      "internal_column": "longitude",
+      "source_file": "schedules.json",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "average_speed_kmph",
+      "internal_column": "speed",
+      "source_file": "ir_test.csv",
+      "mapping_method": "keyword_match",
+      "notes": ""
+    },
+    {
+      "original_column": "historical_average_delay_minutes",
+      "internal_column": "current_delay",
+      "source_file": "ir_test.csv",
+      "mapping_method": "keyword_match",
+      "notes": ""
+    },
+    {
+      "original_column": null,
+      "internal_column": "distance_to_next_station",
+      "source_file": "ir_data_dictionary.csv",
+      "mapping_method": "unmapped",
+      "notes": "No matching raw column detected."
+    },
+    {
+      "original_column": "congestion_level",
+      "internal_column": "congestion_level",
+      "source_file": "ir_test.csv",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": "weather_condition",
+      "internal_column": "weather_condition",
+      "source_file": "ir_test.csv",
+      "mapping_method": "exact_alias",
+      "notes": ""
+    },
+    {
+      "original_column": null,
+      "internal_column": "timestamp",
+      "source_file": "ir_data_dictionary.csv",
+      "mapping_method": "unmapped",
+      "notes": "No matching raw column detected."
+    }
+  ],
+  "available_internal_fields": [
+    "train_id",
+    "train_name",
+    "station_id",
+    "station_name",
+    "station_sequence",
+    "scheduled_arrival",
+    "actual_arrival",
+    "latitude",
+    "longitude",
+    "speed",
+    "current_delay",
+    "congestion_level",
+    "weather_condition"
+  ],
+  "missing_internal_fields": [
+    "scheduled_departure",
+    "actual_departure",
+    "distance_to_next_station",
+    "historical_section_delay",
+    "historical_running_time",
+    "station_dwell_time",
+    "timestamp"
+  ],
+  "missing_required_for_eta": [
+    "scheduled_departure"
+  ],
+  "notes": [
+    "Mappings are suggestions based on column names; verify manually before cleaning."
+  ]
+}

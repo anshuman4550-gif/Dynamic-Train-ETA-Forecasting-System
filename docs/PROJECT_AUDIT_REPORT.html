@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROJECT AUDIT REPORT - SIH26028</title>
+<style>
+  @page { margin: 18mm 16mm; size: A4; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 32px;
+  }
+  h1 { font-size: 22pt; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-top: 0; }
+  h2 { font-size: 14pt; color: #1e40af; margin-top: 24px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #334155; margin-top: 16px; }
+  p, li { margin: 6px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 9pt;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 600; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+  }
+  pre {
+    padding: 10px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
+  strong { color: #0f172a; }
+</style>
+</head>
+<body>
+<h1 id="project-audit-report">PROJECT AUDIT REPORT</h1>
+<p><strong>Project:</strong> SIH26028 — Dynamic Train ETA (Smart India Hackathon 2026)<br />
+<strong>Audit date:</strong> 2026-09-02<br />
+<strong>Scope:</strong> Read-only inspection of codebase, configs, tests, and deployed services  </p>
+<p><strong>Deployed URLs verified:</strong>
+- Backend: https://sih-2026-project-1.onrender.com (<code>/health</code> → OK, <code>model_loaded: true</code>)
+- Frontend: https://sih-2026-project-rust.vercel.app (configured via <code>frontend/.env.production</code>)</p>
+<p><strong>Build/test status (local, read-only):</strong>
+- Frontend production build: PASS (820 KB JS bundle)
+- Backend tests: 50 passed</p>
+<hr />
+<h2 id="1-project-structure">1. PROJECT STRUCTURE</h2>
+<h3 id="stack-summary">Stack summary</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Python 3.12, FastAPI, Uvicorn, Pydantic v2</td>
+</tr>
+<tr>
+<td>ML</td>
+<td>XGBoost, scikit-learn, pandas, joblib</td>
+</tr>
+<tr>
+<td>Real-time</td>
+<td>FastAPI WebSockets + Python TrainSimulator</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLAlchemy + psycopg2 configured; not used at runtime</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>None</td>
+</tr>
+<tr>
+<td>State (frontend)</td>
+<td>React Context (RealtimeContext) + local component state</td>
+</tr>
+<tr>
+<td>State (backend)</td>
+<td>In-memory TrainStateStore + JSON files</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>/ Predict, /passenger, /control-room</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Render (backend Web Service), Vercel (frontend static)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture">Architecture</h3>
+<pre><code>Browser (Vercel SPA)
+  ├── REST  → Render FastAPI (/api/v1/*, /health)
+  ├── WS    → Render FastAPI (/api/v1/realtime)
+  └── Static → /stations.json (Vercel public/)
+
+Render FastAPI
+  ├── JSON metadata (data/raw/*.json)
+  ├── XGBoost model (ml/models/xgboost_eta_v1.joblib)
+  ├── In-memory fleet state
+  └── TrainSimulator (synthetic live movement)
+</code></pre>
+<h3 id="unnecessary-duplicate-obsolete-files">Unnecessary / duplicate / obsolete files</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>frontend/src/App.css</td>
+<td>Not imported</td>
+<td>Dead Vite boilerplate</td>
+</tr>
+<tr>
+<td>frontend/src/utils/demoEvents.ts</td>
+<td>Mostly unused</td>
+<td>Duplicates websocket.ts</td>
+</tr>
+<tr>
+<td>useForecastRisk hook</td>
+<td>hooks/useTrains.ts:38-62</td>
+<td>Never imported</td>
+</tr>
+<tr>
+<td>get_db_session()</td>
+<td>backend/app/deps.py</td>
+<td>Never used</td>
+</tr>
+<tr>
+<td>ErrorResponse schema</td>
+<td>backend/app/schemas/common.py</td>
+<td>Defined, unused</td>
+</tr>
+<tr>
+<td>alembic dependency</td>
+<td>backend/requirements.txt</td>
+<td>No migrations folder</td>
+</tr>
+<tr>
+<td>Duplicate stations.json</td>
+<td>data/raw + frontend/public</td>
+<td>Identical; drift risk</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-functionality-audit">2. FUNCTIONALITY AUDIT</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+<th>Problem</th>
+<th>Severity</th>
+<th>Recommended Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predict ETA (POST /predict)</td>
+<td>Works</td>
+<td>Render cold start can timeout</td>
+<td>HIGH</td>
+<td>Loading timeout UX; keep-alive</td>
+</tr>
+<tr>
+<td>Train list / detail</td>
+<td>Works</td>
+<td>FileNotFoundError → 500 if JSON missing</td>
+<td>MEDIUM</td>
+<td>Return 503 with clear message</td>
+</tr>
+<tr>
+<td>REST forecast</td>
+<td>Works</td>
+<td>Missing upcoming_stations vs POST /predict</td>
+<td>LOW</td>
+<td>Align response schemas</td>
+</tr>
+<tr>
+<td>Risk assessment</td>
+<td>Works</td>
+<td>Heuristic thresholds not calibrated</td>
+<td>LOW</td>
+<td>Document as demo</td>
+</tr>
+<tr>
+<td>Model metrics panel</td>
+<td>Works</td>
+<td>"MODEL READY" when metrics fetch fails</td>
+<td>MEDIUM</td>
+<td>Derive status from metrics</td>
+</tr>
+<tr>
+<td>WebSocket realtime</td>
+<td>Works</td>
+<td>Sync ML blocks event loop</td>
+<td>HIGH</td>
+<td>asyncio.to_thread for inference</td>
+</tr>
+<tr>
+<td>Passenger view</td>
+<td>Works</td>
+<td>Duplicate train ID state</td>
+<td>LOW</td>
+<td>Use context only</td>
+</tr>
+<tr>
+<td>Control Room fleet grid</td>
+<td>Works</td>
+<td>Row click not keyboard-accessible</td>
+<td>MEDIUM</td>
+<td>Add keyboard handlers</td>
+</tr>
+<tr>
+<td>Event simulation</td>
+<td>Works (demo)</td>
+<td>Simulated data by design</td>
+<td>LOW</td>
+<td>Keep disclaimer</td>
+</tr>
+<tr>
+<td>Railway map</td>
+<td>Works</td>
+<td>fitBounds every render</td>
+<td>MEDIUM</td>
+<td>Memoize positions</td>
+</tr>
+<tr>
+<td>Database persistence</td>
+<td>N/A</td>
+<td>State lost on restart</td>
+<td>MEDIUM</td>
+<td>Document or implement later</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>N/A</td>
+<td>None on public API</td>
+<td>HIGH</td>
+<td>Acceptable for demo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-bug-error-audit">3. BUG &amp; ERROR AUDIT</h2>
+<h3 id="confirmed-bugs">Confirmed bugs</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Problem</th>
+<th>Severity</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>realtime.py:71-76</td>
+<td>Sync ML in async handlers</td>
+<td>HIGH</td>
+<td>asyncio.to_thread</td>
+</tr>
+<tr>
+<td>realtime.py:105</td>
+<td>Exception strings to WS clients</td>
+<td>HIGH</td>
+<td>Generic client messages</td>
+</tr>
+<tr>
+<td>realtime.py:243-256</td>
+<td>Uncaught TrainNotFoundError</td>
+<td>MEDIUM</td>
+<td>try/except</td>
+</tr>
+<tr>
+<td>route_forecast_service.py:34-37</td>
+<td>Silent wrong station index</td>
+<td>MEDIUM</td>
+<td>Raise or warn</td>
+</tr>
+<tr>
+<td>route_forecast_service.py:57</td>
+<td>No delay propagation</td>
+<td>HIGH</td>
+<td>Accumulate per segment</td>
+</tr>
+<tr>
+<td>route_forecast_service.py:70</td>
+<td>Corrupts _last_forecast trend</td>
+<td>MEDIUM</td>
+<td>Snapshot engine state</td>
+</tr>
+<tr>
+<td>forecast_service.py:137-142</td>
+<td>speed_restriction lost after tick</td>
+<td>MEDIUM</td>
+<td>Map from simulator state</td>
+</tr>
+<tr>
+<td>PassengerHeader.tsx:21-22</td>
+<td>Identical ternary branches</td>
+<td>LOW</td>
+<td>Fix copy</td>
+</tr>
+<tr>
+<td>ControlRoomView.tsx:34-35</td>
+<td>Swallowed errors</td>
+<td>MEDIUM</td>
+<td>Show ErrorAlert</td>
+</tr>
+<tr>
+<td>RailwayMap.tsx:33-40</td>
+<td>fitBounds every render</td>
+<td>MEDIUM</td>
+<td>Memoize positions</td>
+</tr>
+<tr>
+<td>useTrains.ts:25-33</td>
+<td>Fetch race conditions</td>
+<td>MEDIUM</td>
+<td>AbortController</td>
+</tr>
+<tr>
+<td>trains.py:23</td>
+<td>Unhandled FileNotFoundError</td>
+<td>MEDIUM</td>
+<td>Exception handler</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-frontend-audit">4. FRONTEND AUDIT</h2>
+<p><strong>Strengths:</strong> Cohesive Tailwind UI, reusable components, centralized api.ts/env.ts, good empty/loading states on Predict page.</p>
+<p><strong>Gaps:</strong>
+- No route-level code splitting (820 KB bundle)
+- RealtimeContext re-renders all consumers on every WS tick
+- ErrorAlert/LoadingSpinner lack ARIA roles
+- Fleet grid not keyboard accessible
+- Control Room silently fails on stations/metrics load
+- No mobile nav collapse</p>
+<p><strong>Meaningful optimizations:</strong> Lazy-load routes, memoize map positions, split context or use selectors.</p>
+<hr />
+<h2 id="5-backend-api-audit">5. BACKEND / API AUDIT</h2>
+<p><strong>Endpoints:</strong> GET /health, GET/POST /api/v1/*, WS /api/v1/realtime — all functional.</p>
+<p><strong>Weaknesses:</strong> No auth, no rate limiting, no global exception handlers, open WebSocket simulation, /docs exposed in production, WS validation weaker than REST.</p>
+<p><strong>Tests:</strong> 50 passed covering core REST and basic WebSocket.</p>
+<hr />
+<h2 id="6-database-audit">6. DATABASE AUDIT</h2>
+<p>Database layer is scaffolding only. No schema, no migrations, no route uses get_db(). PostgreSQL only probed in /health. In-memory state lost on restart. No action required until persistence is implemented.</p>
+<hr />
+<h2 id="7-security-audit">7. SECURITY AUDIT</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Finding</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardcoded secrets</td>
+<td>None found</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>.env committed</td>
+<td>Not committed</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Missing</td>
+<td>HIGH (public prod)</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Permissive (*.vercel.app + credentials)</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Rate limiting</td>
+<td>None</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>WS abuse</td>
+<td>Unauthenticated simulation</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>npm audit</td>
+<td>0 vulnerabilities</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>Debug exposure</td>
+<td>/docs, WS error strings</td>
+<td>MEDIUM</td>
+</tr>
+</tbody>
+</table>
+<p>No SECRET FOUND requiring immediate rotation.</p>
+<hr />
+<h2 id="8-environment-deployment-audit">8. ENVIRONMENT &amp; DEPLOYMENT AUDIT</h2>
+<p><strong>Deploy as:</strong> Separate Vercel (frontend static) + Render (backend Web Service) — correct setup.</p>
+<p><strong>Render backend settings:</strong>
+- Build: bash build.sh
+- Start: bash start.sh
+- Health: /health
+- PYTHON_VERSION=3.12.0</p>
+<p><strong>Vercel frontend settings:</strong>
+- Root: frontend
+- Build: npm run build
+- Output: dist
+- VITE_API_BASE_URL=https://sih-2026-project-1.onrender.com</p>
+<p><strong>Production risks:</strong> Render free-tier cold start (30-60s), hardcoded URL in .env.production requires rebuild to change backend.</p>
+<hr />
+<h2 id="9-performance-audit">9. PERFORMANCE AUDIT</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Benefit if fixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sync ML in async handler</td>
+<td>Stable latency for all clients</td>
+</tr>
+<tr>
+<td>820 KB single bundle</td>
+<td>Faster first paint with code splitting</td>
+</tr>
+<tr>
+<td>feature_builder JSON reload</td>
+<td>Faster predictions under load</td>
+</tr>
+<tr>
+<td>Render cold starts</td>
+<td>Consistent response times</td>
+</tr>
+<tr>
+<td>Triple listTrains() fetch</td>
+<td>Fewer API calls with shared cache</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-code-quality-score-7-10">10. CODE QUALITY — Score: 7 / 10</h2>
+<p><strong>Strengths:</strong> Clear module boundaries, typed frontend, centralized API client, 50 backend tests, consistent naming.</p>
+<p><strong>Weaknesses:</strong> Dead code, duplicate logic, magic numbers, TypeScript strict mode off, some large components.</p>
+<hr />
+<h2 id="11-dependencies">11. DEPENDENCIES</h2>
+<p><strong>Frontend:</strong> All deps used. recharts + leaflet are heavy — lazy-load candidates. npm audit: 0 vulnerabilities.</p>
+<p><strong>Backend:</strong> alembic unused (no migrations). sqlalchemy/psycopg2 configured but unused. Dev deps correctly excluded from requirements-prod.txt.</p>
+<hr />
+<h2 id="12-user-experience-audit">12. USER EXPERIENCE AUDIT</h2>
+<p>Disclaimer banner sets expectations well. Predict flow is clear. Render cold start may confuse users. Control Room hides some failures. Mobile header may crowd. "MODEL READY" misleading when metrics fail.</p>
+<hr />
+<h2 id="13-scalability">13. SCALABILITY</h2>
+<p>In-memory state and sync ML are bottlenecks at scale. JSON files fine for 10 trains. Single Render instance cannot horizontally scale in-memory state. PostgreSQL not used yet — add when persistence needed.</p>
+<hr />
+<h2 id="14-overall-project-scores">14. OVERALL PROJECT SCORES</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Score / 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Code Quality</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Functionality</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>UX/UI</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td><strong>Overall</strong></td>
+<td><strong>6.8</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="15-priority-fix-list">15. PRIORITY FIX LIST</h2>
+<h3 id="p0-critical">P0 — Critical</h3>
+<ul>
+<li>Sync ML blocks async event loop (realtime.py)</li>
+<li>Render cold start breaks first-use UX</li>
+</ul>
+<h3 id="p1-high">P1 — High</h3>
+<ul>
+<li>Exception details leaked over WS</li>
+<li>No auth on public API/WS</li>
+<li>Multi-station delay not propagated</li>
+<li>CORS overly permissive</li>
+<li>Silent error swallowing in Control Room</li>
+</ul>
+<h3 id="p2-medium">P2 — Medium</h3>
+<ul>
+<li>WS invalid train_id crashes handler</li>
+<li>Fetch race conditions</li>
+<li>Map fitBounds every render</li>
+<li>No code splitting</li>
+<li>ModelInfoPanel always "READY"</li>
+<li>Duplicate stations.json</li>
+</ul>
+<h3 id="p3-low">P3 — Low</h3>
+<ul>
+<li>Dead code cleanup</li>
+<li>PassengerHeader ternary bug</li>
+<li>TypeScript strict mode</li>
+<li>REST forecast schema mismatch</li>
+</ul>
+<hr />
+<h2 id="16-top-10-improvements">16. TOP 10 IMPROVEMENTS</h2>
+<ol>
+<li>Async-safe ML (asyncio.to_thread) — Impact: High, Difficulty: Medium</li>
+<li>Render cold-start UX + keep-alive — Impact: High, Difficulty: Low</li>
+<li>Fix route delay propagation — Impact: High, Difficulty: Medium</li>
+<li>Rate limit / auth on WS simulate — Impact: High, Difficulty: Medium</li>
+<li>Route-level code splitting — Impact: Medium, Difficulty: Medium</li>
+<li>Cache JSON loaders in feature_builder — Impact: Medium, Difficulty: Low</li>
+<li>Restrict CORS to exact Vercel origin — Impact: Medium, Difficulty: Low</li>
+<li>Shared train list cache — Impact: Medium, Difficulty: Medium</li>
+<li>Memoize RailwayMap positions — Impact: Low, Difficulty: Low</li>
+<li>Remove dead code — Impact: Low, Difficulty: Low</li>
+</ol>
+<hr />
+<h2 id="17-final-recommendation">17. FINAL RECOMMENDATION</h2>
+<h3 id="must-fix-before-production-beyond-demo">MUST FIX BEFORE PRODUCTION (beyond demo)</h3>
+<ol>
+<li>Async-safe ML execution in WebSocket handlers</li>
+<li>Cold-start handling (Render tier or UX timeouts)</li>
+<li>Rate limiting / basic auth if API stays public</li>
+<li>Stop leaking exception strings over WebSocket</li>
+</ol>
+<h3 id="should-fix-soon">SHOULD FIX SOON</h3>
+<ol>
+<li>Route forecast delay propagation</li>
+<li>Control Room silent error handling</li>
+<li>CORS tightening</li>
+<li>Frontend route code splitting</li>
+<li>Fetch race-condition guards</li>
+</ol>
+<h3 id="can-improve-later">CAN IMPROVE LATER</h3>
+<ol>
+<li>PostgreSQL persistence</li>
+<li>Dead code cleanup</li>
+<li>TypeScript strict mode</li>
+<li>Accessibility polish</li>
+<li>Alembic migrations (when DB is used)</li>
+</ol>
+<h3 id="do-not-change">DO NOT CHANGE</h3>
+<ul>
+<li>Overall UI design and page structure</li>
+<li>Simulator/demo architecture</li>
+<li>XGBoost ML pipeline</li>
+<li>Centralized api.ts / env.ts</li>
+<li>Separate Vercel + Render deployment</li>
+<li>Synthetic data disclaimer</li>
+<li>RealtimeContext pattern (optimize later, don't rewrite)</li>
+</ul>
+<hr />
+<h2 id="appendix-environment-variables">Appendix: Environment Variables</h2>
+<p><strong>Vercel (frontend):</strong></p>
+<pre><code>VITE_API_BASE_URL=https://sih-2026-project-1.onrender.com
+VITE_WS_URL=wss://sih-2026-project-1.onrender.com/api/v1/realtime (optional)
+</code></pre>
+<p><strong>Render (backend):</strong></p>
+<pre><code>PYTHON_VERSION=3.12.0
+CORS_ORIGINS=https://sih-2026-project-rust.vercel.app,http://localhost:43124,http://127.0.0.1:43124
+DATABASE_URL=... (optional — not used by routes today)
+</code></pre>
+<hr />
+<p><em>End of audit. No files were modified during the original review.</em></p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-09-01T09:36:14.469063+00:00",
+  "disclaimer": "SYNTHETIC / SIMULATED prototype data \u2014 NOT official Indian Railways operational data.",
+  "issues": [
+    {
+      "severity": "warning",
+      "dataset": "ir_train.csv",
+      "check": "invalid_train_id",
+      "count": 6740,
+      "message": "Train numbers not in trains.json: [12345, 12901, 13001, 13101, 13201]",
+      "action_taken": "Flagged only \u2014 raw records retained (not modified)."
+    },
+    {
+      "severity": "info",
+      "dataset": "eta_training_synthetic.csv",
+      "check": "target_leakage_risk",
+      "count": 0,
+      "message": "predicted_eta_minutes_from_now \u2248 remaining_scheduled_minutes + future_delay_minutes (MAE=4.05 min). Must be excluded from features.",
+      "action_taken": "Documented in feature_manifest.json and leakage.py."
+    }
+  ],
+  "summary": {
+    "total_issues": 2,
+    "errors": 0,
+    "warnings": 1,
+    "info": 1,
+    "raw_data_modified": false
+  }
+}

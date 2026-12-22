@@ -1,0 +1,69 @@
+{
+  "source_file": "/workspace/data/processed/eta_training_synthetic.csv",
+  "output_file": "/workspace/data/processed/eta_training_ready.csv",
+  "disclaimer": "SYNTHETIC data \u2014 not official Indian Railways operational data.",
+  "row_count_input": 30000,
+  "row_count_output": 30000,
+  "rows_with_missing_values": 0,
+  "feature_columns": [
+    "train_number",
+    "current_station",
+    "next_station",
+    "station_sequence",
+    "current_delay_minutes",
+    "current_speed_kmph",
+    "distance_to_next_station_km",
+    "historical_section_delay_minutes",
+    "historical_average_speed_kmph",
+    "station_dwell_minutes",
+    "congestion_level",
+    "weather_condition",
+    "speed_restriction",
+    "unscheduled_stop",
+    "preceding_train_delay_minutes",
+    "remaining_scheduled_minutes"
+  ],
+  "target": "future_delay_minutes",
+  "excluded_columns": [
+    "record_id",
+    "train_name",
+    "current_station_name",
+    "next_station_name",
+    "future_delay_minutes",
+    "predicted_eta_minutes_from_now"
+  ],
+  "exclusion_reasons": {
+    "record_id": "Unique row identifier \u2014 no predictive value; causes overfitting.",
+    "train_name": "Redundant with train_number; high cardinality text.",
+    "current_station_name": "Redundant with current_station code.",
+    "next_station_name": "Redundant with next_station code.",
+    "future_delay_minutes": "Primary target \u2014 delay at next/upcoming station outcome.",
+    "predicted_eta_minutes_from_now": "Post-prediction outcome field. Strongly derived from remaining_scheduled_minutes + future_delay_minutes (MAE \u2248 4 min on synthetic data). Using it as input would leak target information."
+  },
+  "categorical_features": [
+    "current_station",
+    "next_station",
+    "congestion_level",
+    "weather_condition"
+  ],
+  "numeric_features": [
+    "train_number",
+    "station_sequence",
+    "current_delay_minutes",
+    "current_speed_kmph",
+    "distance_to_next_station_km",
+    "historical_section_delay_minutes",
+    "historical_average_speed_kmph",
+    "station_dwell_minutes",
+    "speed_restriction",
+    "unscheduled_stop",
+    "preceding_train_delay_minutes",
+    "remaining_scheduled_minutes"
+  ],
+  "imputation_applied": false,
+  "rows_dropped": 0,
+  "notes": [
+    "All rows retained even if incomplete \u2014 Phase 3 may apply encoding/imputation with documented policy.",
+    "predicted_eta_minutes_from_now excluded due to target leakage."
+  ]
+}
